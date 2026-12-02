@@ -75,47 +75,134 @@ from os.path import join
 
 
 
+# class Purchase:
+#     def __init__(self, id, name, price):
+#         self.id = id
+#         self.name = name
+#         self.price = price
+#         # self.write_notebook()
+#
+#     def write_notebook (self):
+#         recording = f"id: {self.id}, name: {self.name}, price: {self.price}\n"
+#         try:
+#             with open("notebook.txt", "a", encoding="utf-8") as file:
+#                 file.write(recording)
+#         except Exception as e:
+#             print(e)
+#
+#     @classmethod
+#     def get_notebook(cls):
+#         try:
+#             with open("notebook.txt", encoding="utf-8") as file:
+#               content = file.read()
+#               print(content)
+#               return content
+#         except Exception as e:
+#             print(e)
+#
+#     @classmethod
+#     def search(cls, key, value):
+#         found = []
+#         try:
+#             with open("notebook.txt", encoding="utf-8") as file:
+#                 for i in file:
+#                     arr_str = (i.strip()).split(",")
+#                     for j in arr_str:
+#                         j = j.strip()
+#                         if j.startswith(key) and j.split(":")[-1].strip() == str(value):
+#                             print(i.strip())
+#                             found.append(i.strip())
+#
+#         except Exception as e:
+#             print(e)
+#         return ("\n").join(found)
+#
+#     @classmethod
+#     def max_price(cls):
+#         try:
+#             with open("notebook.txt", encoding="utf-8") as file:
+#                 max_price = 0
+#                 found = []
+#                 for i in file:
+#                     if not i.strip():
+#                         continue
+#                     current_max = (int((i.split("price:")[-1]).strip()))
+#                     if current_max>max_price:
+#                         found = []
+#                         found.append(i.strip())
+#                         max_price = current_max
+#
+#                     elif current_max>=max_price:
+#                         found.append(i.strip())
+#                         max_price = current_max
+#
+#                 print("\n".join(found))
+#         except Exception as e:
+#             print(e)
+#         return "\n".join(found)
+
+
+
+
+
+
+
+#вариант с джейсоном
+# 2) Створити записну книжку покупок:
+#
+# – у покупки повинна бути id, назва і ціна
+#
+# – всі покупки зберігаємо в файлі
+
+# з функціоналу:
+#
+#  * вивід всіх покупок
+#
+#  * має бути змога додавати покупку в книгу
+#
+# * має бути змога шукати по будь-якому полю покупку
+#
+# * має бути змога показати найдорожчу покупку
+#
+# * має бути можливість видаляти покупку по id
+#
+# (ну і меню на це все)
+
+import json
+
 class Purchase:
     def __init__(self, id, name, price):
         self.id = id
         self.name = name
         self.price = price
-        # self.write_notebook()
 
-    def write_notebook (self):
-        recording = f"id: {self.id}, name: {self.name}, price: {self.price}\n"
+    def write_notebook(self):
         try:
-            with open("notebook.txt", "a", encoding="utf-8") as file:
-                file.write(recording)
+            with open("notebook2.json", "r") as file:
+                arr_record = json.load(file)
+
+        except (FileNotFoundError, json.JSONDecodeError):
+            arr_record = []
+
+        arr_record.append(self.__dict__)
+        try:
+            with open("notebook2.json", "w") as n_file:
+                json.dump(arr_record, n_file, indent=4, ensure_ascii=False)
         except Exception as e:
             print(e)
 
-    @classmethod
-    def get_notebook(cls):
+    @staticmethod
+    def get_notebook():
+        all_purchases = []
         try:
-            with open("notebook.txt", encoding="utf-8") as file:
-              content = file.read()
-              print(content)
-              return content
+            with open("notebook2.json", "r") as file:
+                all_purchases = json.load(file)
+                # all_purchases_str ="\n".join(str(all_purchases))
+                print(all_purchases)
         except Exception as e:
             print(e)
+        return all_purchases
 
-    @classmethod
-    def search(cls, key, value):
-        found = []
-        try:
-            with open("notebook.txt", encoding="utf-8") as file:
-                for i in file:
-                    arr_str = (i.strip()).split(",")
-                    for j in arr_str:
-                        j = j.strip()
-                        if j.startswith(key) and j.split(":")[-1].strip() == str(value):
-                            print(i.strip())
-                            found.append(i.strip())
-
-        except Exception as e:
-            print(e)
-        return ("\n").join(found)
 
 
 
@@ -132,8 +219,11 @@ pur3.write_notebook()
 pur4.write_notebook()
 pur5.write_notebook()
 pur7.write_notebook()
+Purchase.get_notebook()
+
 # Purchase.search("name", "bread")
 # Purchase.search("id", 7)
-Purchase.search("price", 500)
+# Purchase.search("price", 500)
+# Purchase.max_price()
 
 

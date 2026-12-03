@@ -9,6 +9,7 @@
 # ….
 #
 # ваша задача:  записати в новий файл тільки email’ /-ли з доменом gmail.com
+from hmac import new
 from os.path import join
 
 
@@ -148,27 +149,29 @@ from os.path import join
 
 
 #вариант с джейсоном
-# 2) Створити записну книжку покупок:
+            # 2) Створити записну книжку покупок:
 #
-# – у покупки повинна бути id, назва і ціна
+            # – у покупки повинна бути id, назва і ціна
 #
-# – всі покупки зберігаємо в файлі
+            # – всі покупки зберігаємо в файлі
 
-# з функціоналу:
+            # з функціоналу:
 #
-#  * вивід всіх покупок
+            #  * вивід всіх покупок
 #
-#  * має бути змога додавати покупку в книгу
+            #  * має бути змога додавати покупку в книгу
 #
-# * має бути змога шукати по будь-якому полю покупку
+            # * має бути змога шукати по будь-якому полю покупку
 #
-# * має бути змога показати найдорожчу покупку
+            # * має бути змога показати найдорожчу покупку
 #
-# * має бути можливість видаляти покупку по id
+            # * має бути можливість видаляти покупку по id
 #
 # (ну і меню на це все)
 
 import json
+from random import choice
+
 
 class Purchase:
     def __init__(self, id, name, price):
@@ -200,26 +203,133 @@ class Purchase:
                 # all_purchases_str ="\n".join(str(all_purchases))
                 print(all_purchases)
         except Exception as e:
-            print(e)
+            print(all_purchases)
         return all_purchases
 
+    @staticmethod
+    def  search(key, value):
+        foound = []
+        try:
+            with open("notebook2.json", "r") as file:
+                all_purchases = json.load(file)
+                if all_purchases:
+                    for purchase in all_purchases:
+                        for key_P, value_P in purchase.items():
+                            if key_P == str(key) and value_P == value:
+                                foound.append(purchase)
+            print(foound)
+        except Exception as e:
+            print(e)
+        return foound
+
+    @staticmethod
+    def max_price():
+        max_price = []
+        try:
+            with open("notebook2.json", "r") as file:
+                all_purchases = json.load(file)
+                if all_purchases:
+                    max_price.append(all_purchases[0])
+                    for purchas in all_purchases[1:]:
+                        if purchas.get("price") > max_price[0]["price"]:
+                           max_price = []
+                           max_price.append(purchas)
+                        elif purchas.get("price") == max_price[0]["price"]:
+                           max_price.append(purchas)
+                print(max_price)
+        except Exception as e:
+            print(e)
+        return max_price
+
+    @staticmethod
+    def del_purchas(id):
+        new_all_purchases = []
+        try:
+            with open("notebook2.json", "r") as file:
+                all_purchases = json.load(file)
+                if all_purchases:
+                    new_all_purchases = [i for i in all_purchases if i.get("id") != id]
+            print(new_all_purchases)
+        except Exception as e:
+            print(e)
+        try:
+            with open("notebook2.json", "w") as file:
+                json.dump(new_all_purchases, file, indent=4, ensure_ascii=False)
+        except  Exception as e:
+            print(e)
+        return new_all_purchases
+
+print("__Записная книжка покупок__")
+print("\n--- ЗАПИСНАЯ КНИЖКА ПОКУПОК ---")
+print("1. Вывести все покупки")
+print("2. Добавить покупку")
+print("3. Найти покупку по полю")
+print("4. Показать самую дорогую покупку")
+print("5. Удалить покупку по id")
+print("0. Выход")
+
+while True:
+    choice1 = input("Выберите действие ")
+
+    match choice1:
+        case "0":
+            print("Вы вышли из программы")
+            break
+        case "1":
+            Purchase.get_notebook()
+        case "2":
+            id = int(input("Введите id "))
+            name = input("Введите название ")
+            price = int(input("Введите цену "))
+            perch = Purchase(id,name,price)
+            perch.write_notebook()
+        case "3":
+            choice2 = input("Введите по какому критерию ищем (введите слово id или слово price или слово name )")
+            choice2_value = input("Введите значение искомого параметра ")
+            if choice2 == "name":
+                Purchase.search(choice2, choice2_value)
+            else:
+                Purchase.search(choice2, int(choice2_value))
+        case "4":
+            Purchase.max_price()
+
+        case "5":
+            id_choice = input("Введите номер покупки для удаления ")
+            Purchase.del_purchas(int(id_choice))
+        case _:
+            print("Выберите число из меню")
 
 
 
 
-pur1 = Purchase(1, "box", 500)
-pur2 = Purchase(2, "pen", 70)
-pur3 = Purchase(3, "bread", 47)
-pur4 = Purchase(4, "bread", 80)
-pur5 = Purchase(5, "chees", 70)
-pur7 = Purchase(7, "pensil", 500)
-pur1.write_notebook()
-pur2.write_notebook()
-pur3.write_notebook()
-pur4.write_notebook()
-pur5.write_notebook()
-pur7.write_notebook()
-Purchase.get_notebook()
+
+
+
+
+
+
+
+# pur1 = Purchase(1, "box", 500)
+# pur2 = Purchase(2, "pen", 70)
+# pur3 = Purchase(3, "bread", 47)
+# pur4 = Purchase(4, "bread", 80)
+# pur5 = Purchase(5, "chees", 70)
+# pur7 = Purchase(7, "pensil", 500)
+# pur1.write_notebook()
+# pur2.write_notebook()
+# pur3.write_notebook()
+# pur4.write_notebook()
+# pur5.write_notebook()
+# pur7.write_notebook()
+# # Purchase.get_notebook()
+# # Purchase.search("name", "bread")
+# # Purchase.search("id",7)
+# # Purchase.search("id", 8)
+# # Purchase.max_price()
+# # Purchase.del_purchas(1)
+# # Purchase.del_purchas(4)
+
+
 
 # Purchase.search("name", "bread")
 # Purchase.search("id", 7)

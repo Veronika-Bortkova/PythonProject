@@ -173,131 +173,131 @@ import json
 from random import choice
 
 
-class Purchase:
-    def __init__(self, id, name, price):
-        self.id = id
-        self.name = name
-        self.price = price
-
-    def write_notebook(self):
-        try:
-            with open("notebook2.json", "r") as file:
-                arr_record = json.load(file)
-
-        except (FileNotFoundError, json.JSONDecodeError):
-            arr_record = []
-
-        arr_record.append(self.__dict__)
-        try:
-            with open("notebook2.json", "w") as n_file:
-                json.dump(arr_record, n_file, indent=4, ensure_ascii=False)
-        except Exception as e:
-            print(e)
-
-    @staticmethod
-    def get_notebook():
-        all_purchases = []
-        try:
-            with open("notebook2.json", "r") as file:
-                all_purchases = json.load(file)
-                # all_purchases_str ="\n".join(str(all_purchases))
-                print(all_purchases)
-        except Exception as e:
-            print(all_purchases)
-        return all_purchases
-
-    @staticmethod
-    def  search(key, value):
-        foound = []
-        try:
-            with open("notebook2.json", "r") as file:
-                all_purchases = json.load(file)
-                if all_purchases:
-                    for purchase in all_purchases:
-                        for key_P, value_P in purchase.items():
-                            if key_P == str(key) and value_P == value:
-                                foound.append(purchase)
-            print(foound)
-        except Exception as e:
-            print(e)
-        return foound
-
-    @staticmethod
-    def max_price():
-        max_price = []
-        try:
-            with open("notebook2.json", "r") as file:
-                all_purchases = json.load(file)
-                if all_purchases:
-                    max_price.append(all_purchases[0])
-                    for purchas in all_purchases[1:]:
-                        if purchas.get("price") > max_price[0]["price"]:
-                           max_price = []
-                           max_price.append(purchas)
-                        elif purchas.get("price") == max_price[0]["price"]:
-                           max_price.append(purchas)
-                print(max_price)
-        except Exception as e:
-            print(e)
-        return max_price
-
-    @staticmethod
-    def del_purchas(id):
-        new_all_purchases = []
-        try:
-            with open("notebook2.json", "r") as file:
-                all_purchases = json.load(file)
-                if all_purchases:
-                    new_all_purchases = [i for i in all_purchases if i.get("id") != id]
-            print(new_all_purchases)
-        except Exception as e:
-            print(e)
-        try:
-            with open("notebook2.json", "w") as file:
-                json.dump(new_all_purchases, file, indent=4, ensure_ascii=False)
-        except  Exception as e:
-            print(e)
-        return new_all_purchases
-
-print("__Записная книжка покупок__")
-print("\n--- ЗАПИСНАЯ КНИЖКА ПОКУПОК ---")
-print("1. Вывести все покупки")
-print("2. Добавить покупку")
-print("3. Найти покупку по полю")
-print("4. Показать самую дорогую покупку")
-print("5. Удалить покупку по id")
-print("0. Выход")
-
-while True:
-    choice1 = input("Выберите действие ")
-
-    match choice1:
-        case "0":
-            print("Вы вышли из программы")
-            break
-        case "1":
-            Purchase.get_notebook()
-        case "2":
-            id = int(input("Введите id "))
-            name = input("Введите название ")
-            price = int(input("Введите цену "))
-            perch = Purchase(id,name,price)
-            perch.write_notebook()
-        case "3":
-            choice2 = input("Введите по какому критерию ищем (введите слово id или слово price или слово name )")
-            choice2_value = input("Введите значение искомого параметра ")
-            if choice2 == "name":
-                Purchase.search(choice2, choice2_value)
-            else:
-                Purchase.search(choice2, int(choice2_value))
-        case "4":
-            Purchase.max_price()
-
-        case "5":
-            id_choice = input("Введите номер покупки для удаления ")
-            Purchase.del_purchas(int(id_choice))
-        case _:
-            print("Выберите число из меню")
+# class Purchase:
+#     def __init__(self, id, name, price):
+#         self.id = id
+#         self.name = name
+#         self.price = price
+#
+#     def write_notebook(self):
+#         try:
+#             with open("notebook2.json", "r") as file:
+#                 arr_record = json.load(file)
+#
+#         except (FileNotFoundError, json.JSONDecodeError):
+#             arr_record = []
+#
+#         arr_record.append(self.__dict__)
+#         try:
+#             with open("notebook2.json", "w") as n_file:
+#                 json.dump(arr_record, n_file, indent=4, ensure_ascii=False)
+#         except Exception as e:
+#             print(e)
+#
+#     @staticmethod
+#     def get_notebook():
+#         all_purchases = []
+#         try:
+#             with open("notebook2.json", "r") as file:
+#                 all_purchases = json.load(file)
+#                 # all_purchases_str ="\n".join(str(all_purchases))
+#                 print(all_purchases)
+#         except Exception as e:
+#             print(all_purchases)
+#         return all_purchases
+#
+#     @staticmethod
+#     def  search(key, value):
+#         foound = []
+#         try:
+#             with open("notebook2.json", "r") as file:
+#                 all_purchases = json.load(file)
+#                 if all_purchases:
+#                     for purchase in all_purchases:
+#                         for key_P, value_P in purchase.items():
+#                             if key_P == str(key) and value_P == value:
+#                                 foound.append(purchase)
+#             print(foound)
+#         except Exception as e:
+#             print(e)
+#         return foound
+#
+#     @staticmethod
+#     def max_price():
+#         max_price = []
+#         try:
+#             with open("notebook2.json", "r") as file:
+#                 all_purchases = json.load(file)
+#                 if all_purchases:
+#                     max_price.append(all_purchases[0])
+#                     for purchas in all_purchases[1:]:
+#                         if purchas.get("price") > max_price[0]["price"]:
+#                            max_price = []
+#                            max_price.append(purchas)
+#                         elif purchas.get("price") == max_price[0]["price"]:
+#                            max_price.append(purchas)
+#                 print(max_price)
+#         except Exception as e:
+#             print(e)
+#         return max_price
+#
+#     @staticmethod
+#     def del_purchas(id):
+#         new_all_purchases = []
+#         try:
+#             with open("notebook2.json", "r") as file:
+#                 all_purchases = json.load(file)
+#                 if all_purchases:
+#                     new_all_purchases = [i for i in all_purchases if i.get("id") != id]
+#             print(new_all_purchases)
+#         except Exception as e:
+#             print(e)
+#         try:
+#             with open("notebook2.json", "w") as file:
+#                 json.dump(new_all_purchases, file, indent=4, ensure_ascii=False)
+#         except  Exception as e:
+#             print(e)
+#         return new_all_purchases
+#
+# print("__Записная книжка покупок__")
+# print("\n--- ЗАПИСНАЯ КНИЖКА ПОКУПОК ---")
+# print("1. Вывести все покупки")
+# print("2. Добавить покупку")
+# print("3. Найти покупку по полю")
+# print("4. Показать самую дорогую покупку")
+# print("5. Удалить покупку по id")
+# print("0. Выход")
+#
+# while True:
+#     choice1 = input("Выберите действие ")
+#
+#     match choice1:
+#         case "0":
+#             print("Вы вышли из программы")
+#             break
+#         case "1":
+#             Purchase.get_notebook()
+#         case "2":
+#             id = int(input("Введите id "))
+#             name = input("Введите название ")
+#             price = int(input("Введите цену "))
+#             perch = Purchase(id,name,price)
+#             perch.write_notebook()
+#         case "3":
+#             choice2 = input("Введите по какому критерию ищем (введите слово id или слово price или слово name )")
+#             choice2_value = input("Введите значение искомого параметра ")
+#             if choice2 == "name":
+#                 Purchase.search(choice2, choice2_value)
+#             else:
+#                 Purchase.search(choice2, int(choice2_value))
+#         case "4":
+#             Purchase.max_price()
+#
+#         case "5":
+#             id_choice = input("Введите номер покупки для удаления ")
+#             Purchase.del_purchas(int(id_choice))
+#         case _:
+#             print("Выберите число из меню")
 
 
 
@@ -337,3 +337,107 @@ while True:
 # Purchase.max_price()
 
 
+#########################################################################################################
+
+#Є ось такий список:
+
+data = [
+
+    [
+
+        {"id": 1110, "field": {}},
+
+        {"id": 1111, "field": {}},
+
+        {"id": 1112, "field": {}},
+
+        {"id": 1113, "field": {}},
+
+        {"id": 1114, "field": {}},
+
+        {"id": 1115, "field": {}},
+
+    ],
+
+    [
+
+        {"id": 1110, "field": {}},
+
+        {"id": 1120, "field": {}},
+
+        {"id": 1122, "field": {}},
+
+        {"id": 1123, "field": {}},
+
+        {"id": 1124, "field": {}},
+
+        {"id": 1125, "field": {}},
+
+    ],
+
+    [
+
+        {"id": 1130, "field": {}},
+
+        {"id": 1131, "field": {}},
+
+        {"id": 1122, "field": {}},
+
+        {"id": 1132, "field": {}},
+
+        {"id": 1133, "field": {}},
+
+    ]
+
+]
+
+#потрібно брати по черзі з кожного списку id і класти в список res.  Якщо таке значення вже є в результуючому списку, то брати наступне з того ж підсписку
+
+lists = [sub.copy() for sub in data]
+# res = []
+#
+# while any(lists):  # работает, пока в списках есть элементы; как только пусто — сам остановится!:Функция any(lists) заглядывает внутрь и возвращает True, только если хотя бы один из внутренних списков еще не пустой. Как только все три стали [], any(lists) возвращает False, и цикл останавливается.
+#     for value1 in lists:
+#         while value1:
+#             value2 = value1.pop(0)
+#             if value2["id"] not in res:
+#                 res.append(value2["id"])
+#                 break
+
+
+
+# print(res)#[1110, 1120, 1130, 1111, 1122, 1131, 1112, 1123, 1132, 1113, 1124, 1133, 1114, 1125, 1115]
+
+
+lists = [sub.copy() for sub in data]
+res = []
+
+while any(lists):
+    for i in lists:
+        while i:
+            carrent = i.pop(0)
+            if carrent["id"] not in res:
+                res.append(carrent["id"])
+                break
+
+print(res)
+
+def cut(arr):
+    res1 = []
+    gens = [(i["id"] for i in item if i["id"] not in res1) for item in arr]
+    while gens:
+        gen = gens.pop(0)
+        try:
+            res1.append(next(gen))
+            gens.append(gen)
+        except StopIteration:
+            pass
+    return res1
+
+print(cut(data))
+
+d = [10,20]
+gen_ex = [x for x in d]
+d[0] = 30
+print(gen_ex)
+print(d)
